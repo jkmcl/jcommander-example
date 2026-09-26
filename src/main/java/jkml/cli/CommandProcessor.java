@@ -23,37 +23,37 @@ public class CommandProcessor {
 
 	int run(String... args) {
 		try {
-			return doRun(args);
+			return runOrThrow(args);
 		} catch (Exception e) {
 			logger.error("Exception occurred", e);
 			return FAILURE;
 		}
 	}
 
-	private static String usage(JCommander jc) {
-		var sb = new StringBuilder();
-		jc.usage(sb);
-		return sb.toString();
-	}
-
-	private int doRun(String... args) throws IOException {
+	private int runOrThrow(String... args) throws IOException {
 		//@formatter:off
 		var jc = JCommander.newBuilder()
 				.programName(CommandProcessor.class.getName())
+				.addObject(new Commands.GlobalOptions())
 				.addCommand(new Commands.Copy())
 				.addCommand(new Commands.Move())
 				.build();
 		//@formatter:on
 
+		if (args.length == 0) {
+			printHelp(jc);
+			return SUCCESS;
+		}
 		try {
 			jc.parse(args);
 		} catch (ParameterException e) {
 			System.err.println("Invalid argument: " + e.getMessage());
 			return FAILURE;
 		}
-		if (jc.getParsedCommand() == null) {
-			System.err.println(usage(jc));
-			return FAILURE;
+		var globalOptions = (Commands.GlobalOptions) jc.getObjects().get(0);
+		if (globalOptions.isHelp()) {
+			printHelp(jc);
+			return SUCCESS;
 		}
 
 		var command = jc.getCommands().get(jc.getParsedCommand()).getObjects().get(0);
@@ -64,10 +64,15 @@ public class CommandProcessor {
 			logger.info("Moving file from {} to {}", move.getSource(), move.getTarget());
 			Files.move(move.getSource(), move.getTarget());
 		} else {
-			throw new IllegalArgumentException("Unsupported command: {}" + command.getClass().getName());
+			throw new IllegalStateException("Unsupported command type: {}" + command.getClass().getName());
 		}
 
 		return SUCCESS;
 	}
 
+	private void printHelp(JCommander jc) {
+		var sb = new StringBuilder();
+		jc.usage(sb);
+		System.out.println(sb);
+	}
 }

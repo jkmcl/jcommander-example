@@ -10,7 +10,19 @@ class Commands {
 	private Commands() {
 	}
 
-	@Parameters(commandNames = "copy", commandDescription = "Copy a file to a target file. ")
+	@Parameters
+	static class GlobalOptions {
+
+		@Parameter(names = "-h", description = "Print help")
+		private boolean help;
+
+		public boolean isHelp() {
+			return help;
+		}
+
+	}
+
+	@Parameters(commandNames = "copy", commandDescription = "Copy a file")
 	static class Copy {
 
 		@Parameter(names = "-s", description = "Source", required = true)
@@ -29,7 +41,7 @@ class Commands {
 
 	}
 
-	@Parameters(commandNames = "move", commandDescription = "Move or rename a file to a target file.")
+	@Parameters(commandNames = "move", commandDescription = "Move or rename a file")
 	static class Move {
 
 		@Parameter(names = "-s", description = "Source", required = true)

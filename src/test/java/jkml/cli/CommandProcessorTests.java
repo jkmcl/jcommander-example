@@ -17,14 +17,19 @@ class CommandProcessorTests {
 
 	@Test
 	void testRun_noArg() {
-		assertEquals(CommandProcessor.FAILURE, new CommandProcessor().run());
+		assertEquals(CommandProcessor.SUCCESS, new CommandProcessor().run());
+	}
+
+	@Test
+	void testRun_help() {
+		assertEquals(CommandProcessor.SUCCESS, new CommandProcessor().run("-h"));
 	}
 
 	@Test
 	void testRun_invalidArgs() {
 		assertEquals(CommandProcessor.FAILURE, new CommandProcessor().run(""));
 		assertEquals(CommandProcessor.FAILURE, new CommandProcessor().run(" "));
-		assertEquals(CommandProcessor.FAILURE, new CommandProcessor().run("unknown"));
+		assertEquals(CommandProcessor.FAILURE, new CommandProcessor().run("no-such-command"));
 		assertEquals(CommandProcessor.FAILURE, new CommandProcessor().run("copy"));
 	}
 
