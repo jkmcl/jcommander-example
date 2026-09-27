@@ -2,6 +2,7 @@ package jkml.cli;
 
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -59,10 +60,10 @@ public class CommandProcessor {
 		var command = jc.getCommands().get(jc.getParsedCommand()).getObjects().get(0);
 		if (command instanceof Commands.Copy copy) {
 			logger.info("Copying file from {} to {}", copy.getSource(), copy.getTarget());
-			Files.copy(copy.getSource(), copy.getTarget());
+			Files.copy(copy.getSource(), copy.getTarget(), StandardCopyOption.REPLACE_EXISTING);
 		} else if (command instanceof Commands.Move move) {
 			logger.info("Moving file from {} to {}", move.getSource(), move.getTarget());
-			Files.move(move.getSource(), move.getTarget());
+			Files.move(move.getSource(), move.getTarget(), StandardCopyOption.REPLACE_EXISTING);
 		} else {
 			throw new IllegalStateException("Unsupported command type: {}" + command.getClass().getName());
 		}
