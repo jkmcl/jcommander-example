@@ -18,7 +18,6 @@
 
 	<properties>
 		<java.version>17</java.version>
-		<slf4j.version>2.0.20</slf4j.version>
 		<tinylog.version>2.8.0</tinylog.version>
 		<jcommander.version>3.0</jcommander.version>
 		<jacoco.version>0.8.15</jacoco.version>
@@ -78,6 +77,20 @@
 						</goals>
 					</execution>
 				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>io.github.git-commit-id</groupId>
+				<artifactId>git-commit-id-maven-plugin</artifactId>
+				<configuration>
+					<failOnNoGitDirectory>false</failOnNoGitDirectory>
+					<includeOnlyProperties>
+						<includeOnlyProperty>git.build.time</includeOnlyProperty>
+						<includeOnlyProperty>git.commit.id</includeOnlyProperty>
+						<includeOnlyProperty>git.commit.time</includeOnlyProperty>
+						<includeOnlyProperty>git.dirty</includeOnlyProperty>
+					</includeOnlyProperties>
+				</configuration>
 			</plugin>
 
 			<plugin>
