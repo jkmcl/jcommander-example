@@ -8,7 +8,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.1</version>
+		<version>4.2.1</version>
 		<relativePath />
 	</parent>
 
@@ -18,9 +18,9 @@
 
 	<properties>
 		<java.version>17</java.version>
-		<tinylog.version>2.8.0</tinylog.version>
+		<tinylog.version>2.8.1</tinylog.version>
 		<jcommander.version>3.0</jcommander.version>
-		<jacoco.version>0.8.15</jacoco.version>
+		<jacoco.version>0.8.16</jacoco.version>
 	</properties>
 
 	<dependencies>
